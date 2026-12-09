@@ -10,11 +10,11 @@ import {
   CheckCircle2,
   Calendar,
   MessageSquare,
-  Sparkles,
   ArrowRight,
 } from "lucide-react";
 import { featuredEstates, homeFeaturedEstates, contactDetails } from "@/data/properties";
 import { InspectionModal } from "@/components/modals/InspectionModal";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export function FeaturedEstates() {
   const [activeEstateModal, setActiveEstateModal] = useState<string | null>(null);
@@ -28,43 +28,41 @@ export function FeaturedEstates() {
   };
 
   return (
-    <section id="featured-estates" className="py-16 lg:py-24 bg-surface-canvas relative">
+    <section id="featured-estates" className="relative bg-surface-canvas py-16 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-forest/10 border border-brand-forest/20 text-brand-forest text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-brand-gold shrink-0" />
-              <span>Verifiable FCDA Land Banking</span>
+        <ScrollReveal>
+          <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl space-y-3">
+              <h2 className="text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
+                Find your place in <span className="font-serif font-medium italic text-brand-forest">Abuja.</span>
+              </h2>
+              <p className="text-sm leading-relaxed text-text-secondary sm:text-base">
+                Explore 6 featured master-planned developments and typologies with verifiable FCDA Approved titles across Sherretti Kabusa, Apo Burum West, and Wasa District corridors.
+              </p>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-text-primary tracking-tight">
-              Featured <span className="text-brand-forest">Estates in Abuja</span>
-            </h2>
-            <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
-              Explore 6 featured master-planned developments and typologies with verifiable FCDA Approved titles across Sherretti Kabusa, Apo Burum West, and Wasa District corridors.
-            </p>
-          </div>
 
-          <Link
-            href="/properties"
-            className="min-h-[44px] px-5 py-2.5 rounded-xl border-2 border-brand-forest text-brand-forest hover:bg-brand-forest hover:text-white font-extrabold text-sm transition-all flex items-center justify-center gap-2 shrink-0 focus-visible:ring-2 focus-visible:ring-brand-forest focus-visible:outline-none"
-          >
-            <span>Browse Full Catalog ({featuredEstates.length} Listings)</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+            <Link
+              href="/properties"
+              className="flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl border border-brand-forest px-5 py-2.5 text-sm font-extrabold text-brand-forest transition-all hover:bg-brand-forest hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest"
+            >
+              <span>Browse Full Catalog ({featuredEstates.length} Listings)</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </ScrollReveal>
 
         {/* Featured Estates 2-Column Grid (6 Previews) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-          {homeFeaturedEstates.map((estate) => {
+          {homeFeaturedEstates.map((estate, estateIndex) => {
             const whatsappUrl = `https://wa.me/${contactDetails.whatsapp}?text=${encodeURIComponent(
               `Hello Femorade Prestige Properties, I am interested in plot allocation options for ${estate.name} in ${estate.district}.`
             )}`;
 
             return (
+              <ScrollReveal key={estate.id} delay={(estateIndex % 2) * 100}>
               <article
-                key={estate.id}
-                className="bg-white rounded-2xl border border-surface-border shadow-lg hover:shadow-2xl transition-all overflow-hidden flex flex-col group"
+                className="transition-lift group flex h-full flex-col overflow-hidden rounded-3xl border border-surface-border bg-white shadow-md"
               >
                 {/* Image Aspect Ratio Container */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
@@ -200,6 +198,7 @@ export function FeaturedEstates() {
                   </div>
                 </div>
               </article>
+              </ScrollReveal>
             );
           })}
         </div>

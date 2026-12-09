@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ShieldCheck, Calendar, CheckCircle2, ArrowRight, MessageSquare, MapPin } from "lucide-react";
 import { contactDetails } from "@/data/properties";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export function InspectionCTA() {
   const whatsappUrl = `https://wa.me/${contactDetails.whatsapp}?text=${encodeURIComponent(
@@ -13,6 +14,7 @@ export function InspectionCTA() {
   return (
     <section id="inspection-cta" className="py-16 sm:py-24 bg-surface-canvas relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ScrollReveal>
         <div className="bg-brand-forest-dark text-white rounded-3xl p-8 sm:p-12 lg:p-16 shadow-2xl border border-brand-forest/40 relative overflow-hidden">
           {/* Subtle Ambient Glows */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-brand-forest rounded-full blur-3xl opacity-30 pointer-events-none" />
@@ -85,6 +87,7 @@ export function InspectionCTA() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

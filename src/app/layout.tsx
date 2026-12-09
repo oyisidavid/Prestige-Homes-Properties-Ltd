@@ -3,6 +3,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/home/FloatingWhatsApp";
+import { MobileConversionBar } from "@/components/layout/MobileConversionBar";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 
 import { contactDetails } from "@/data/properties";
@@ -148,12 +149,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-surface-canvas text-text-primary antialiased flex flex-col relative">
+      <body className="relative flex min-h-screen flex-col bg-surface-canvas pb-20 text-text-primary antialiased sm:pb-0">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
         <FloatingWhatsApp />
         <ScrollToTop />
+        <MobileConversionBar />
       </body>
     </html>
   );
