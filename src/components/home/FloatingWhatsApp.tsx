@@ -13,7 +13,7 @@ export function FloatingWhatsApp() {
 
   return (
     <aside
-      className="fixed bottom-6 right-4 sm:right-6 z-40 flex items-center"
+      className="fixed bottom-6 right-4 z-40 hidden items-center sm:right-6 sm:flex"
       aria-label="WhatsApp Instant Advisory"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
